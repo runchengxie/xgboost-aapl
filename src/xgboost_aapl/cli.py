@@ -3,7 +3,7 @@
 Supports:
 - Purged time-series CV with embargo
 - Threshold optimisation on validation set
-- Multi-model comparison (XGBoost, LR, RF, LightGBM)
+- Multi-model comparison (XGBoost, LR, RF)
 - Walk-forward backtest with TCA
 - Factor IC analysis
 - YAML configuration files
@@ -54,7 +54,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--compare-models", action="store_true",
-        help="Compare XGBoost, LogisticRegression, RandomForest, LightGBM",
+        help="Compare XGBoost, LogisticRegression, RandomForest",
     )
     parser.add_argument(
         "--backtest", action="store_true",

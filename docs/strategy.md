@@ -7,7 +7,7 @@
 - 标的：美股个股（默认 AAPL），也支持通过 `--symbols` 传入多标的和通过 `--data-source alpaca` 使用 Alpaca 数据源
 - 频率：日频
 - 预测目标：次日涨跌幅是否达到阈值（默认 +0.2%）
-- 模型：XGBoost 二分类器，也支持 LogisticRegression、RandomForest、LightGBM（`--compare-models`）
+- 模型：XGBoost 二分类器，也支持 LogisticRegression、RandomForest（`--compare-models`）
 - 交易方向：仅做多（预测达到阈值时买入）
 
 ## 标签构建
