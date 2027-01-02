@@ -64,7 +64,7 @@ python -m xgboost_aapl.cli \
 | 参数 | 说明 |
 |------|------|
 | `--optimize-threshold` | 在验证集上 grid search 最优分类阈值 |
-| `--compare-models` | 对比 XGBoost、LogisticRegression、RandomForest、LightGBM |
+| `--compare-models` | 对比 XGBoost、LogisticRegression、RandomForest |
 | `--backtest` | 运行 walk-forward 回测 |
 | `--backtest-cost-bps` | 回测往返交易成本（bp），默认 5 |
 | `--config` | YAML 配置文件路径 |

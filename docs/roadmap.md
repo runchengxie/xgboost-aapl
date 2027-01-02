@@ -15,7 +15,7 @@
 - [x] 特征扩展：
   - 波动率特征（ATR_14、ATR_14_pct、HistVol_20）
   - 蜡烛形态（body_ratio、upper_shadow_ratio、lower_shadow_ratio）
-- [x] 多模型对比：`cli.py --compare-models` — XGBoost / LR / RF / LightGBM
+- [x] 多模型对比：`cli.py --compare-models` — XGBoost / LR / RF
 - [ ] 多标的：从单标的扩展到多标的横向比较（Alpaca 路径已支持，TuShare 路径待扩展）
 - [ ] 概率校准：`CalibratedClassifierCV` 使概率更准确
 

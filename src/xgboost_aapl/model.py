@@ -35,27 +35,10 @@ def _make_rf(params: dict[str, Any]) -> RandomForestClassifier:
     return RandomForestClassifier(**defaults)
 
 
-def _make_lgb(params: dict[str, Any]) -> Any:
-    """LightGBM — optional dependency."""
-    try:
-        from lightgbm import LGBMClassifier  # type: ignore[import-untyped]
-    except ImportError:
-        return None
-    defaults = {
-        "n_estimators": 200,
-        "learning_rate": 0.01,
-        "max_depth": 3,
-        "random_state": params.get("random_state", 42),
-        "verbose": -1,
-    }
-    return LGBMClassifier(**defaults)
-
-
 MODEL_REGISTRY: dict[str, Any] = {
     "xgboost": (_make_xgb, True),
     "logistic": (_make_lr, True),
     "random_forest": (_make_rf, True),
-    "lightgbm": (_make_lgb, False),  # optional
 }
 
 
@@ -83,7 +66,7 @@ def train_model(
     embargo_days : int
         Gap between train and test (default 1 for daily next-day labels).
     model_type : str
-        One of: xgboost, logistic, random_forest, lightgbm.
+        One of: xgboost, logistic, random_forest.
     """
     maker, _ = MODEL_REGISTRY[model_type]
     estimator = maker(params)

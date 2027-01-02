@@ -15,7 +15,7 @@ xgboost-aapl/
 │   ├── features.py        # 自实现技术指标（12 个特征）
 │   ├── labels.py          # 标签构建（已修复最后一行 target bug）
 │   ├── crossval.py        # PurgedTimeSeriesSplit（purge + embargo）
-│   ├── model.py           # XGBoost 训练 + 多模型对比（LR/RF/LightGBM）
+│   ├── model.py           # XGBoost 训练 + 多模型对比（LR/RF）
 │   ├── backtest.py        # Walk-forward 回测 + TCA
 │   ├── metrics.py         # 评估：baseline、ROC AUC、混淆矩阵、IC/ICIR、因子 IC、IC 衰减、因子相关性
 │   └── cli.py             # 命令行入口（14 个参数，支持 YAML 配置）
@@ -47,7 +47,7 @@ xgboost-aapl/
 | 多时间框架 | Alpaca 支持分钟级 K 线 | `--timeframe 1Min\|5Min\|1Hour\|1Day` |
 | Purge + Embargo CV | 时序交叉验证中清洗泄漏和设置间隔 | `--purge-days` `--embargo-days` |
 | 阈值优化 | 验证集上 grid search 最优分类阈值 | `--optimize-threshold` |
-| 多模型对比 | XGBoost / LogisticRegression / RandomForest / LightGBM | `--compare-models` |
+| 多模型对比 | XGBoost / LogisticRegression / RandomForest | `--compare-models` |
 | Walk-forward 回测 | 逐月重训 + 模拟交易 + TCA | `--backtest` |
 | YAML 配置 | 通过配置文件管理实验参数 | `--config` |
 | 因子 IC 分析 | 每个特征的 Rank IC、IC 衰减、相关性矩阵 | 默认输出 |
@@ -184,7 +184,7 @@ pyright                         # 类型检查（0 错误）
 - 删除 pandas_ta 依赖，所有特征自实现
 - 参数化缓存（symbol + 日期范围）
 - 添加 PurgedTimeSeriesSplit（purge + embargo）
-- 添加多模型对比（XGBoost / LR / RF / LightGBM）
+- 添加多模型对比（XGBoost / LR / RF）
 - 添加阈值优化（grid search）
 - 添加 walk-forward 回测 + TCA
 - 添加波动率特征（ATR_14_pct、HistVol_20）和蜡烛形态特征
